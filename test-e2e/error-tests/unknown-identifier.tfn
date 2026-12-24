@@ -1,0 +1,3 @@
+[expected error: unknown identifier cat]
+
+return cat;

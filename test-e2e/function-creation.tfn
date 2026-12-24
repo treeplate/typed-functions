@@ -1,0 +1,6 @@
+[expected output: object]
+
+declare object cat function -> error {
+    return error;
+};
+return object;

@@ -1,0 +1,4 @@
+[expected output: object]
+
+declare object cat object;
+return cat;

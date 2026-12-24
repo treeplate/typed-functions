@@ -1,0 +1,7 @@
+[expected error: function parameter has no name]
+
+declare object cat function object -> error {
+    return error;
+};
+
+return cat;

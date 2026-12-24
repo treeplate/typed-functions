@@ -1,0 +1,5 @@
+[expected error: unknown statement cat]
+
+cat;
+
+return error;

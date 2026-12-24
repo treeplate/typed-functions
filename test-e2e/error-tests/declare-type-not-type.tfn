@@ -1,0 +1,4 @@
+[expected error: a function is not a type]
+
+declare function -> object cat error;
+return cat;

@@ -1,0 +1,3 @@
+[expected error: no semicolon after return statement]
+
+return error

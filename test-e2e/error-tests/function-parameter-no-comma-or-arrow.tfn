@@ -1,0 +1,7 @@
+[expected error: function has no , or -> after parameter]
+
+declare object cat function object parameter meow -> error {
+    return error;
+};
+
+return cat;

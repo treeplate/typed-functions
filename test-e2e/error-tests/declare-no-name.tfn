@@ -1,0 +1,5 @@
+[expected error: no name after declare statement]
+
+declare error;
+
+return error;

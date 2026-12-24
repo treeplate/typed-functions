@@ -1,0 +1,5 @@
+[expected error: Duplicate variable: cat]
+
+declare error cat error;
+declare error cat error;
+return cat;
