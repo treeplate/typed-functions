@@ -28,10 +28,14 @@ Objects are things that are passed around first-class in the language. Every obj
 A type is an `object` that can represent other objects, used to define what functions can take and return, among other things. There are various kinds of types. Types can be subtypes of other types. The `type` of any type is a `type-type` with itself as the `value`.
 ###### `object-type`
 Represents any `object`: only a subtype of itself.
+###### `error-type`
+Represents any `error`: only a subtype of itself and `object-type`.
 ###### `type-type`
 It has one parameter `value`, and represents any `type` that represents something that is a subtype of `value`. As such, it is a subtype of `object-type`, and any `type-type` where this type's `value` is a subtype of its `value`.
 ###### `function-type`
 It has two parameters, an array of `expression` called `parameters`, and an `expression` called `return-type`. The return type can refer to any parameter, and a parameter can refer to any previous parameters. It represents any function that can accept parameters with the types that you get by evaluating all the `parameters`, and returns something with a type that is a subtype of `return-type`. As such, it is a subtype of `object-type`, and any `function-type` with `parameters` that have types that are all subtypes of the types of this function's `parameters`, and the type of this function's `return-type` is a subtype of the type of its `return-type`.
+##### `error`
+An object representing an error.
 ##### `function`
 It has two parameters, its `type`, which is a `function-type` that is also used to define what its parameter and return types are, and a black box called `body` that takes as many parameters as specified in `type`, and returns an object of the type specified in `type`.
 #### `expression`
@@ -62,4 +66,6 @@ If the next token is:
 - identifier `function`: call `parse-expression`, its result is `type`. Consume a token, its result is `name`. If `name` is not an identifier, error. If the next token is `,`, consume it and repeat. The result of those calls are the `parameters`. If the next token is not `->`, error. Call `parse-expression`, its result is `return-type`. If the next token is not `{`, error.  Return the result of calling `parse-function(}, parameters, return-type)`.
 - identifier: look it up in the scope and return its value.
 ## `execution`
-Call the `body` of the function.
+Call the `body` of the function, with the following intrinsics:
+- `object`: `object-type`
+- `error`: `error-type`
