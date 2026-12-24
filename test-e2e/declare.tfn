@@ -1,4 +1,4 @@
 [expected output: object]
 
-declare object cat object;
+declare cat object;
 return cat;

@@ -1,4 +1,0 @@
-[expected error: error is not an error]
-
-declare error cat error;
-return cat;

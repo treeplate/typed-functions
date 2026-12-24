@@ -1,6 +1,6 @@
 [expected output: object]
 
-declare object cat function -> error {
+declare cat function -> error {
     return error;
 };
 return object;

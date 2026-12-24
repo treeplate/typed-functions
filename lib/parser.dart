@@ -90,7 +90,7 @@ class Parser {
         parameter.name,
         VariableReferenceExpression(
           VariableReference(parameter.name, 0, i),
-          objectType,
+          (parameter.type.type as LanguageTypeOfType).typeArgument,
         ),
         line: parameter.line,
         column: parameter.column,
@@ -160,23 +160,15 @@ class Parser {
     if (_current is IdentifierToken &&
         (_current as IdentifierToken).value == 'declare') {
       _consume();
-      final typeExpression = _parseTypeExpression(scope);
 
       if (_current is! IdentifierToken) {
-        _syntaxError('Expected identifier after declared type');
+        _syntaxError('Expected identifier after "declare"');
       }
       final nameToken = _current as IdentifierToken;
       final name = nameToken.value;
       _consume();
 
       final valueExpression = _parseExpression(scope, name);
-      if (!valueExpression.type.type.isSubtypeOf(typeExpression.type)) {
-        _syntaxError(
-          'Declared value is not a subtype of $name',
-          line: nameToken.line,
-          column: nameToken.column,
-        );
-      }
 
       scope.declare(
         name,

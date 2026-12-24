@@ -1,5 +1,5 @@
 [expected error: no semicolon after declare statement]
 
-declare error cat error
+declare cat error
 
 return cat;

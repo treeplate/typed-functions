@@ -55,7 +55,7 @@ Call `parse-statement` until the next token is `<token>`, then return a `functio
 After any statement, consume a token and if it's not a `;`, error.
 If the next token is:
 - identifier `return`: return a `return-statement` with `value` being the result of calling `parse-expression`.
-- identifier `declare`: Call `parse-expression`, its result is `type`. Consume the next token. It is `name`. If `name` is not an identifier, error. Call `parse-expression`, its result is `value`. If `value` is not always of type `type`, error. Save a reference in the `scope` to `name` with its value being `value`. Return nothing.
+- identifier `declare`: Consume the next token. It is `name`. If `name` is not an identifier, error. Call `parse-expression`, its result is `value`. Save a reference in the `scope` to `name` with its value being `value`. Return nothing.
 
 #### `parse-expression`
 If the next token is:
